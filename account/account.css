@@ -1,0 +1,85 @@
+/* Account page. Borrows the app's tokens; adds only what this page needs. */
+
+.account { max-width: 560px; margin: 0 auto; padding: 56px 20px 80px; width: 100%; }
+
+.acct-card {
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 32px;
+}
+/* Headings here use the body face, not the display one.
+   Clash Display carries the brand on the marketing pages, but on a page about money and account
+   state it reads as playful where it should read as plain. The wordmark in the header still carries
+   the identity; everything below it is quieter on purpose. */
+.acct-card h1, .acct-card h2 {
+  font-family: var(--font);
+  letter-spacing: -.01em;
+}
+.acct-card h1 { font-size: 1.35rem; font-weight: 600; margin-bottom: 8px; }
+.acct-card h2 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+.acct-card .sub { font-size: .92rem; margin-bottom: 22px; color: var(--muted); }
+
+.field input[type=email] {
+  width: 100%; font: inherit; font-size: .95rem; color: var(--ink);
+  background: var(--wash); border: 1px solid var(--line);
+  border-radius: 10px; padding: 12px 13px;
+}
+.field input[type=email]:focus { outline: 2px solid var(--violet); outline-offset: 1px; }
+
+.plan-now {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--wash); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 14px 16px; margin-bottom: 24px;
+  font-size: .9rem; color: var(--ink-soft);
+}
+.plan-now b { color: var(--ink); }
+.plan-now .badge {
+  background: var(--tint); color: var(--violet-dp);
+  font-size: .7rem; font-weight: 600; letter-spacing: .02em;
+  padding: 4px 10px; border-radius: 6px;
+}
+
+.plans { margin-bottom: 24px; }
+.plan-grid { display: grid; gap: 10px; margin: 16px 0 12px; }
+.plan {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  width: 100%; font: inherit; text-align: left; cursor: pointer;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px;
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.plan:hover { border-color: var(--violet); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.plan .name { font-weight: 700; color: var(--ink); }
+.plan .note { font-size: .78rem; color: var(--muted); display: block; font-weight: 500; }
+.plan .price {
+  font-family: var(--font); font-weight: 600; font-size: 1.05rem; color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+/* A single hairline rather than a double ring — the emphasis should be noticeable, not loud. */
+.plan.best { border-color: var(--violet); }
+/* A stated saving instead of "BEST VALUE": a number is checkable, a superlative is just a claim. */
+.plan .tag {
+  background: var(--tint); color: var(--violet-dp);
+  font-size: .68rem; font-weight: 600; letter-spacing: 0;
+  padding: 3px 8px; border-radius: 6px; margin-left: 8px;
+}
+
+.manage { margin-bottom: 22px; }
+#signOut { margin-top: 8px; }
+
+/* The confirmation sits well clear of the button it follows — pressed against it, it read as part
+   of the control rather than as the result of having used it. */
+#signInNote { margin-top: 18px; line-height: 1.5; }
+#signInNote:empty { margin-top: 0; }
+
+.acct-status { text-align: center; margin-top: 18px; font-size: .88rem; color: var(--ink-soft); min-height: 1.3em; }
+.acct-status.err { color: var(--danger); font-weight: 600; }
+.acct-status.ok { color: var(--mint); font-weight: 600; }
+
+.privacy-footnote {
+  margin-top: 28px; text-align: center; font-size: .8rem; color: var(--ink-soft);
+  background: rgba(255, 255, 255, .6); border-radius: var(--radius); padding: 12px 16px;
+}

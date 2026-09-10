@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!--
+  A deliberately different policy from the editor's.
+  
+  /app/ ships `connect-src 'self'` and so cannot talk to any server at all — that is what makes
+  "your photos are never uploaded" checkable rather than merely stated. Signing in and paying
+  obviously do need a server, so they live here instead, on their own page with its own policy.
+  Splitting them keeps the editor's guarantee absolute: no amount of account or billing code can
+  weaken a page it is not on.
+-->
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'self';
+  script-src 'self';
+  style-src 'self';
+  img-src 'self' data:;
+  connect-src 'self' https://*.supabase.co;
+  font-src 'self';
+  object-src 'none';
+  base-uri 'none';
+  form-action 'self' https://checkout.stripe.com https://billing.stripe.com;
+  upgrade-insecure-requests;
+">
+<meta name="referrer" content="no-referrer">
+
+<title>Account — Blur Your Bub</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon_io/favicon-32x32.png">
+<link rel="stylesheet" href="../app/app.css">
+<link rel="stylesheet" href="account.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/">
+    <img src="../baby-logo.png" alt="" width="34" height="34">
+    <span>Blur Your Bub <b>Studio</b></span>
+  </a>
+  <nav class="topnav">
+    <a href="../app/" class="topnav-link">Open Studio</a>
+  </nav>
+</header>
+
+<main class="account">
+
+  <!-- Signed out -->
+  <section id="signIn" class="acct-card" hidden>
+    <h1>Your account</h1>
+    <p class="sub">Enter your email and we'll send you a link to sign in. No password to remember.</p>
+    <form id="signInForm" novalidate>
+      <label class="field">
+        <span>Email</span>
+        <input type="email" id="email" autocomplete="email" required placeholder="you@example.com">
+      </label>
+      <button class="primary" type="submit" id="sendLink">Email me a sign-in link</button>
+    </form>
+    <p class="field-note" id="signInNote"></p>
+  </section>
+
+  <!-- Signed in -->
+  <section id="account" class="acct-card" hidden>
+    <h1>Your account</h1>
+    <p class="sub" id="whoami"></p>
+
+    <div class="plan-now" id="planNow"></div>
+
+    <div id="plans" class="plans" hidden>
+      <h2>Premium</h2>
+      <p class="sub">Batch photos, 1080p and 4K video, and high-quality export. Unlimited — no credits.</p>
+      <div class="plan-grid" id="planGrid"></div>
+      <p class="field-note">Payment is handled by Stripe. Your card details never touch this site.</p>
+    </div>
+
+    <div id="manage" class="manage" hidden>
+      <button class="secondary" id="managePlan" type="button">Manage billing</button>
+      <p class="field-note">Change or cancel your plan, update your card, download invoices.</p>
+    </div>
+
+    <button class="ghost" id="signOut" type="button">Sign out</button>
+  </section>
+
+  <p class="acct-status" id="status"></p>
+
+  <p class="privacy-footnote">
+    This page handles sign-in and payment only. The Studio itself never sends your photos or videos
+    anywhere — it is locked by a browser policy that forbids it talking to any server at all.
+  </p>
+</main>
+
+<script type="module" src="js/account.js"></script>
+</body>
+</html>
