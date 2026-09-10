@@ -1,282 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-
-<!--
-  This policy is the product promise, written as something a browser enforces rather than
-  something a marketing page asserts.
-
-  `connect-src 'self'` is the load-bearing line: the page can fetch its own model and wasm files
-  and nothing else. There is no origin this app could upload a photo to even if its code tried.
-  Anyone can confirm it in about ten seconds by opening the Network tab, and unlike a privacy
-  policy it cannot quietly stop being true.
-
-  'wasm-unsafe-eval' is required to compile the on-device detection model. It permits WebAssembly
-  compilation only.
-
-  'unsafe-eval' is required by libheif, the only available HEIC decoder, whose Emscripten loader
-  evaluates its glue code from a string. iPhones shoot HEIC by default, so without it the app fails
-  on the exact files most of its users bring to it in every browser but Safari.
-
-  Worth being precise about what this does and does not cost, because the two are easily conflated:
-  the "nothing is uploaded" guarantee is enforced by `connect-src 'self'`, which is untouched — no
-  code on this page, however it came to exist, can reach another origin. What is given up is a
-  layer of defence against script injection in general. There is no third-party script here, no
-  user-supplied HTML, and no server to inject from, which is what makes the trade a reasonable one
-  rather than a habit.
--->
-<meta http-equiv="Content-Security-Policy" content="
-  default-src 'self';
-  script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval';
-  style-src 'self';
-  img-src 'self' blob: data:;
-  media-src 'self' blob:;
-  connect-src 'self';
-  worker-src 'self' blob:;
-  font-src 'self';
-  object-src 'none';
-  base-uri 'none';
-  form-action 'none';
-  frame-ancestors 'none';
-  upgrade-insecure-requests;
-">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="refresh" content="0; url=https://apps.apple.com/app/id6751577813">
-<script>
-  window.location.replace("https://apps.apple.com/app/id6751577813");
-</script>
-
-<title>Blur Studio — Blur Your Bub</title>
-<meta name="description" content="Blur faces in photos and videos right in your browser. Nothing is uploaded — every frame is processed on your own device. Free to try, no account needed.">
-<link rel="canonical" href="https://bluryourbub.com/app/">
-
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon_io/favicon-32x32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="../favicon_io/apple-touch-icon.png">
-<link rel="stylesheet" href="app.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="refresh" content="0; url=https://apps.apple.com/au/app/blur-your-bub/id6751577813">
+  <script>
+    window.location.replace("https://apps.apple.com/au/app/blur-your-bub/id6751577813");
+  </script>
+  <title>Blur Your Bub — App Store</title>
+  <meta name="description" content="Download Blur Your Bub from the App Store.">
+  <link rel="canonical" href="https://bluryourbub.com/app/">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --card: #1f2937;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #f59e0b;
+      --accent-strong: #f97316;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #111827 0%, #0f172a 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body {
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .card {
+      width: min(560px, 100%);
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 20px;
+      padding: 32px 28px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.45);
+    }
+    .logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      display: inline-grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.1;
+    }
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+    a {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      color: #111827;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      text-decoration: none;
+    }
+  </style>
 </head>
 <body>
-
-<header class="topbar">
-  <a class="brand" href="/">
-    <img src="../baby-logo.png" alt="" width="34" height="34">
-    <span>Blur Your Bub <b>Studio</b></span>
-  </a>
-  <nav class="topnav">
-    <a href="/#pricing" class="topnav-link">Pricing</a>
-    <a href="https://apps.apple.com/au/app/blur-your-bub/id6751577813" class="topnav-link cta">Get the iPhone App</a>
-  </nav>
-</header>
-
-<main>
-  <!-- ---------- Start screen ---------- -->
-  <section id="start" class="start">
-    <h1>Blur faces in <em>seconds</em>.</h1>
-    <p class="sub">
-      Drop in a photo or a video. Faces are found automatically, you fix anything it missed,
-      and the file is written right here on your device — nothing is uploaded, ever.
-    </p>
-
-    <button class="dropzone" id="dropAll" type="button">
-      <span class="dz-icon" aria-hidden="true">
-        <svg viewBox="0 0 64 48">
-          <path class="cloud" d="M49 45H17.5A13.5 13.5 0 0 1 15.6 18.1 18 18 0 0 1 49.4 22.6 11.5 11.5 0 0 1 49 45Z"/>
-          <path class="arrow" d="M32 38V22m-7.5 7.5L32 22l7.5 7.5"/>
-        </svg>
-      </span>
-      <strong>Drag and drop your photo or video here</strong>
-      <small>JPG, PNG, HEIC, WebP and standard video formats — all processed on your device</small>
-      <span class="dz-cta">Choose files</span>
-    </button>
-
-    <p class="hint" id="startHint"></p>
-  </section>
-
-  <!-- ---------- Editor ---------- -->
-  <section id="workspace" class="workspace" hidden>
-    <!-- Left rail: what was found, and how to get back out. -->
-    <aside class="panel panel-left">
-      <div class="panel-head">
-        <button class="ghost" id="backBtn" type="button">← Start over</button>
-      </div>
-      <span class="filename" id="fileName"></span>
-
-      <div class="bulk-nav" id="bulkNav" hidden>
-        <button class="ghost" id="bulkPrev" type="button">‹ Prev</button>
-        <span id="bulkPos"></span>
-        <button class="ghost" id="bulkNext" type="button">Next ›</button>
-      </div>
-
-      <div class="panel-block">
-        <div class="panel-title">
-          <span id="faceCount">No faces yet</span>
-          <button class="link" id="rescanBtn" type="button">Scan again</button>
-        </div>
-        <div class="chips" id="faceChips"></div>
-        <button class="secondary" id="addRegionBtn" type="button">+ Add a blur by hand</button>
-      </div>
-    </aside>
-
-    <div class="stage-wrap">
-      <div class="stage-toolbar">
-        <button class="stage-btn" id="undoBtn" type="button" disabled title="Undo the last change (Cmd/Ctrl+Z)">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
-          <span>Undo</span>
-        </button>
-        <button class="stage-btn" id="previewBtn" type="button" aria-pressed="false"
-                title="Hide the handles to see the result clearly (P)">
-          <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-show"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-          <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-hide"><path d="M3 3l18 18M10.6 6.1A9.9 9.9 0 0 1 12 6c6.2 0 10 6 10 6a18 18 0 0 1-3.4 4M6.5 8.5A17.6 17.6 0 0 0 2 12s3.8 6 10 6a10 10 0 0 0 4-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
-          <span id="previewLabel">Preview</span>
-        </button>
-      </div>
-      <div class="stage" id="stage">
-        <canvas id="view"></canvas>
-        <div class="overlay" id="overlay"></div>
-      </div>
-      <div class="confidence" id="confidence" hidden>
-        <canvas id="confidenceBar" height="10"></canvas>
-        <div class="confidence-key">
-          <span><i class="k-tracked"></i> tracked</span>
-          <span><i class="k-unsure"></i> unsure — check these</span>
-          <span><i class="k-none"></i> no blur</span>
-        </div>
-      </div>
-      <div class="transport" id="transport" hidden>
-        <button class="icon-btn" id="playBtn" type="button" aria-label="Play">▶</button>
-        <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Timeline">
-        <span class="time" id="timeLabel">0:00</span>
-      </div>
-    </div>
-
-    <!-- Right rail: styling, and an export button that never scrolls out of reach. -->
-    <aside class="panel panel-right">
-      <div class="panel-scroll">
-        <div class="panel-block">
-          <div class="panel-title">Style</div>
-          <div class="segmented" id="styleGroup" role="group">
-            <button type="button" data-style="blur" class="on">Blur</button>
-            <button type="button" data-style="pixelate">Pixelate</button>
-          </div>
-
-          <label class="slider">
-            <span>Strength <b id="strengthVal">50%</b></span>
-            <input type="range" id="strength" min="0" max="100" value="50">
-          </label>
-          <label class="slider">
-            <span>Softness <b id="featherVal">18%</b></span>
-            <input type="range" id="feather" min="0" max="90" value="18">
-          </label>
-          <label class="checkline">
-            <input type="checkbox" id="shapeRect"> <span>Square edges</span>
-          </label>
-          <label class="checkline">
-            <input type="checkbox" id="fullFrame">
-            <span>Blur the whole frame
-              <small id="fullFrameHint">Covers everything, not just faces.</small>
-            </span>
-          </label>
-        </div>
-
-        <div class="panel-block" id="visibilityBlock" hidden>
-          <div class="panel-title">Fix this blur</div>
-          <p class="field-note" id="visibilityWho">Select a blur to control when it shows.</p>
-          <button class="secondary" id="followBtn" type="button" disabled>Follow the face</button>
-          <button class="secondary" id="hideFromBtn" type="button" disabled>Hide from here</button>
-          <div class="ranges" id="hiddenRanges"></div>
-        </div>
-
-      </div>
-
-      <!-- Pinned below the scrolling area, so it is visible the moment the editor opens. -->
-      <div class="panel-footer">
-        <button class="primary" id="exportBtn" type="button">Export</button>
-        <div class="progress" id="progress" hidden><div class="bar" id="progressBar"></div><span id="progressLabel"></span></div>
-      </div>
-    </aside>
-  </section>
-
-  <!-- ---------- Bulk ---------- -->
-  <section id="bulk" class="bulk" hidden>
-    <div class="bulk-head">
-      <button class="ghost" id="bulkBack" type="button">← Start over</button>
-      <h2 id="bulkTitle">Batch</h2>
-      <div class="bulk-actions">
-        <button class="secondary" id="bulkAddMore" type="button">Add more</button>
-        <button class="primary" id="bulkExport" type="button">Export all</button>
-      </div>
-    </div>
-    <div class="progress" id="bulkProgress" hidden><div class="bar" id="bulkProgressBar"></div><span id="bulkProgressLabel"></span></div>
-    <div class="grid" id="bulkGrid"></div>
-  </section>
-</main>
-
-<div class="modal" id="upgradeDialog" hidden>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="upgradeTitle">
-    <h3 id="upgradeTitle">Premium</h3>
-    <p class="upgrade-why" id="upgradeWhy"></p>
-    <ul class="upgrade-list">
-      <li><b>Batch photos</b> — blur a whole folder at once</li>
-      <li><b>1080p and 4K video</b> — free exports are 720p</li>
-      <li><b>High quality export</b></li>
-      <li>Unlimited. No credits, no per-export charges.</li>
-    </ul>
-    <p class="field-note">Your photos and videos are never uploaded, on any plan.</p>
-    <div class="modal-actions">
-      <button class="secondary" id="upgradeLater" type="button">Not now</button>
-      <a class="primary as-button" id="upgradeGo" href="../account/">See plans</a>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="exportDialog" hidden>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="exportDialogTitle">
-    <h3 id="exportDialogTitle">Export video</h3>
-    <label class="field">
-      <span>Resolution</span>
-      <select id="exportRes">
-        <option value="0" selected>Original</option>
-        <option value="2160">4K</option>
-        <option value="1080">1080p</option>
-        <option value="720">720p</option>
-        <option value="480">480p</option>
-      </select>
-    </label>
-    <label class="field">
-      <span>Quality</span>
-      <select id="exportQuality">
-        <option value="high">High — best looking, largest file</option>
-        <option value="standard" selected>Standard — general use</option>
-        <option value="low">Low — smallest, fastest to share</option>
-      </select>
-    </label>
-    <p class="field-note" id="exportEstimate"></p>
-    <div class="modal-actions">
-      <button class="secondary" id="exportCancel" type="button">Cancel</button>
-      <button class="primary" id="exportConfirm" type="button">Export</button>
-    </div>
-  </div>
-</div>
-
-<div class="loader" id="loader" hidden>
-  <div class="loader-card">
-    <div class="loader-ring">
-      <svg viewBox="0 0 120 120" aria-hidden="true">
-        <circle class="ring-track" cx="60" cy="60" r="54"/>
-        <circle class="ring-prog" id="loaderRing" cx="60" cy="60" r="54"/>
-      </svg>
-      <img src="../baby-logo.png" alt="" class="loader-logo" width="76" height="76">
-    </div>
-    <p class="loader-msg" id="loaderMsg">Scanning for faces…</p>
-    <p class="loader-pct" id="loaderPct"></p>
-  </div>
-</div>
-
-<div class="toast" id="toast" hidden></div>
-
-<input type="file" id="filePhotos" accept="image/*,video/*,.heic,.heif,.mp4,.mov,.m4v" multiple hidden>
-
-<script type="module" src="js/ui/app.js"></script>
+  <main class="card" aria-live="polite">
+    <div class="logo" aria-hidden="true">B</div>
+    <h1>Redirecting to the App Store…</h1>
+    <p>You’re being sent to the Blur Your Bub App Store listing to continue the mobile experience.</p>
+    <a href="https://apps.apple.com/au/app/blur-your-bub/id6751577813">Open App Store</a>
+  </main>
 </body>
 </html>
