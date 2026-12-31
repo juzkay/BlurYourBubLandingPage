@@ -24,13 +24,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # Rewrites every first-party script and stylesheet URL to carry a hash of the source, so a
-      # returning visitor cannot keep running the previous deploy's JavaScript out of their cache.
-      # Done here rather than in the committed files so the source stays free of churn, and so
-      # nobody has to remember to run it.
-      - name: Stamp cache-busting versions
-        run: python3 tools/stamp-version.py
-
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
